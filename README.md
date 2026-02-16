@@ -133,8 +133,8 @@ docker-compose up -d
 ```
 
 **Accéder à l'application :**
-- 🌐 **HTTP** : http://localhost:8080
-- 🔒 **HTTPS** : https://localhost:8443
+- **HTTP** : http://localhost:8080
+- **HTTPS** : https://localhost:8443
 
 ### Commandes Docker Utiles
 ```bash
