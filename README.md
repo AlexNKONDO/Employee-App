@@ -126,7 +126,7 @@ https://localhost:5001 ou le port que vous avez défini dans le fichier Properti
 
 ## 🐳 Déploiement Docker
 
-### Démarrage Rapide (One-Command)
+### Démarrage Rapide
 ```bash
 cd docker
 docker-compose up -d
