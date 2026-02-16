@@ -1,0 +1,43 @@
+# Binaires et caches
+**/bin/
+**/obj/
+**/out/
+
+# Dépendances
+**/node_modules/
+**/packages/
+
+# IDE
+**/.vs/
+**/.vscode/
+**/.idea/
+
+# Fichiers de build
+**/*.user
+**/*.userosscache
+**/*.suo
+
+# Base de données locale
+**/*.mdf
+**/*.ldf
+
+# Migrations compilées
+**/Migrations/*.dll
+
+# Docker
+**/docker-compose*.yml
+**/Dockerfile*
+**/.dockerignore
+
+# Git
+**/.git/
+**/.gitignore
+**/.gitattributes
+
+# Documentation
+**/README.md
+**/DEPLOYMENT.md
+
+# Fichiers de configuration locaux
+**/appsettings.Development.json
+**/launchSettings.json

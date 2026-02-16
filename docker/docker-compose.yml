@@ -1,0 +1,73 @@
+services:
+  # ====================================
+  # SQL Server
+  # ====================================
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: employeeapp-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Pwd2ex_Sp@rk
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - employeeapp-network
+
+  # ====================================
+  # Migration Job (exécute une fois puis se termine)
+  # ====================================
+  migration:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.migration
+    container_name: employeeapp-migration
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=EmployeeAppDb;User Id=sa;Password=Pwd2ex_Sp@rk;TrustServerCertificate=True;MultipleActiveResultSets=true
+    depends_on:
+      - sqlserver
+    networks:
+      - employeeapp-network
+    restart: "no"  # Important : ne redémarre PAS automatiquement
+
+  # ====================================
+  # Application Web
+  # ====================================
+  webapp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: employeeapp-webapp
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_HTTPS_PORT=443
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=GebSt4rsCert
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=EmployeeAppDb;User Id=sa;Password=Pwd2ex_Sp@rk;TrustServerCertificate=True;MultipleActiveResultSets=true
+      - PasswordPolicy__MinLength=8
+      - PasswordPolicy__RequiredSpecialChars=2
+      - PasswordPolicy__AllowedSpecialChars=@#!%&
+      - SA_PASSWORD=Pwd2ex_Sp@rk
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./https:/https:ro # On monte le certificat
+    depends_on:
+      migration:
+        condition: service_completed_successfully  # Attend que les migrations soient terminées
+    networks:
+      - employeeapp-network
+    restart: on-failure
+
+volumes:
+  sqlserver-data:
+    name: employeeapp-sqlserver-data
+
+networks:
+  employeeapp-network:
+    name: employeeapp-network
+    driver: bridge

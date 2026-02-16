@@ -1,0 +1,180 @@
+﻿/* ================================================
+   GLOBAL STYLES
+   ================================================ */
+
+html {
+   height: 100%;
+}
+
+body {
+   min-height: 100%;
+   display: flex;
+   flex-direction: column;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+main {
+   flex: 1; /* Pour qu'il prenne tout l'espace dispo */
+}
+
+/* ================================================
+   FORMULAIRES
+   ================================================ */
+
+.form-control:focus {
+   border-color: #0d6efd;
+   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+   font-weight: 500;
+   margin-bottom: 0.5rem;
+}
+
+.field-validation-error {
+   color: #dc3545;
+   font-size: 0.875rem;
+   margin-top: 0.25rem;
+}
+
+.validation-summary-errors {
+   color: #dc3545;
+}
+
+.validation-summary-errors ul {
+   margin-bottom: 0;
+   padding-left: 1.5rem;
+}
+
+/* ================================================
+   CARDS
+   ================================================ */
+
+.card {
+   border: none;
+   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+   transition: box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+   background-color: #f8f9fa;
+   border-bottom: 2px solid #0d6efd;
+   font-weight: 600;
+}
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+
+.btn {
+   border-radius: 0.375rem;
+   padding: 0.5rem 1.5rem;
+   font-weight: 500;
+   transition: all 0.2s ease-in-out;
+}
+
+.btn-primary {
+   background-color: #0d6efd;
+   border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+   background-color: #0b5ed7;
+   border-color: #0a58ca;
+   transform: translateY(-1px);
+}
+
+/* ================================================
+   ALERTS
+   ================================================ */
+
+.alert {
+   border-radius: 0.375rem;
+   border: none;
+}
+
+.alert-success {
+   background-color: #d1e7dd;
+   color: #0f5132;
+}
+
+.alert-danger {
+   background-color: #f8d7da;
+   color: #842029;
+}
+
+/* ================================================
+   PASSWORD STRENGTH INDICATOR
+   ================================================ */
+
+.password-strength-indicator {
+   height: 5px;
+   border-radius: 3px;
+   margin-top: 0.5rem;
+   transition: all 0.3s ease;
+}
+
+.password-strength-weak {
+   background-color: #dc3545;
+   width: 33%;
+}
+
+.password-strength-medium {
+   background-color: #ffc107;
+   width: 66%;
+}
+
+.password-strength-strong {
+   background-color: #28a745;
+   width: 100%;
+}
+
+.password-requirements {
+   font-size: 0.875rem;
+   margin-top: 0.5rem;
+}
+
+.password-requirements li {
+   color: #6c757d;
+}
+
+.password-requirements li.met {
+   color: #28a745;
+}
+
+.password-requirements li.met i {
+   color: #28a745;
+}
+
+/* ================================================
+   UTILITIES
+   ================================================ */
+
+.text-muted-custom {
+   color: #6c757d !important;
+   font-size: 0.875rem;
+}
+
+.divider {
+   border-top: 1px solid #dee2e6;
+   margin: 1.5rem 0;
+}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+
+@media (max-width: 768px) {
+   .card {
+      margin-bottom: 1rem;
+   }
+
+   .btn {
+      width: 100%;
+      margin-bottom: 0.5rem;
+   }
+}

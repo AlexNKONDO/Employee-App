@@ -1,0 +1,191 @@
+﻿@model ProfileViewModel
+
+@{
+    ViewData["Title"] = "Mon Profil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- En-tête du profil -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="fas fa-user-circle fa-5x text-primary"></i>
+                </div>
+                <h3 class="mb-1">@Model.Name</h3>
+                <p class="text-muted mb-0">
+                    <i class="fas fa-at me-1"></i>@Model.Username
+                </p>
+                <p class="text-muted">
+                    <i class="fas fa-envelope me-1"></i>@Model.Email
+                </p>
+            </div>
+        </div>
+
+        <!-- Formulaire de modification -->
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Modifier mon profil
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Index" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <!-- Résumé des erreurs -->
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <!-- Informations en lecture seule -->
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Informations non modifiables :</strong>
+                        Votre nom d'utilisateur et votre email ne peuvent pas être modifiés.
+                    </div>
+
+                    <!-- Nom d'utilisateur (lecture seule) -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-user me-1"></i>Nom d'utilisateur
+                        </label>
+                        <input type="text" class="form-control" value="@Model.Username" disabled />
+                        <small class="form-text text-muted">Non modifiable</small>
+                    </div>
+
+                    <!-- Email (lecture seule) -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-envelope me-1"></i>Email
+                        </label>
+                        <input type="email" class="form-control" value="@Model.Email" disabled />
+                        <small class="form-text text-muted">Non modifiable</small>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Nom complet (modifiable) -->
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">
+                            <i class="fas fa-id-card me-1"></i>@Html.DisplayNameFor(m => m.Name)
+                        </label>
+                        <input asp-for="Name" class="form-control" placeholder="@Model.Name" />
+                        <span asp-validation-for="Name" class="field-validation-error"></span>
+                        <small class="form-text text-muted">Laissez vide pour ne pas modifier</small>
+                    </div>
+
+                    <!-- Nouveau mot de passe (modifiable) -->
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label">
+                            <i class="fas fa-lock me-1"></i>@Html.DisplayNameFor(m => m.NewPassword)
+                        </label>
+                        <input asp-for="NewPassword" class="form-control" type="password" id="newPassword" />
+                        <span asp-validation-for="NewPassword" class="field-validation-error"></span>
+                        <small class="form-text text-muted">Laissez vide pour ne pas modifier</small>
+                        
+                        <!-- Indicateur de force (identique à Register) -->
+                        <div id="passwordStrength" class="password-strength-indicator" style="display: none;"></div>
+                        
+                        <ul class="password-requirements mt-2" id="passwordRequirements" style="display: none;">
+                            <li id="req-length">
+                                <i class="fas fa-circle-xmark text-danger"></i>
+                                Au moins <span id="minLength">8</span> caractères
+                            </li>
+                            <li id="req-special">
+                                <i class="fas fa-circle-xmark text-danger"></i>
+                                Au moins <span id="minSpecial">2</span> caractère(s) spécial(aux) (#!%&)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Confirmation du nouveau mot de passe -->
+                    <div class="mb-4">
+                        <label asp-for="ConfirmNewPassword" class="form-label">
+                            <i class="fas fa-lock me-1"></i>@Html.DisplayNameFor(m => m.ConfirmNewPassword)
+                        </label>
+                        <input asp-for="ConfirmNewPassword" class="form-control" type="password" />
+                        <span asp-validation-for="ConfirmNewPassword" class="field-validation-error"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            const passwordPolicy = {
+                minLength: 8,
+                minSpecialChars: 2,
+                allowedSpecialChars: '#!%&'
+            };
+
+            $('#minLength').text(passwordPolicy.minLength);
+            $('#minSpecial').text(passwordPolicy.minSpecialChars);
+
+            // Afficher les exigences seulement si l'utilisateur commence à taper
+            $('#newPassword').on('focus', function() {
+                $('#passwordRequirements').show();
+            });
+
+            // Validation en temps réel (identique à Register)
+            $('#newPassword').on('input', function() {
+                const password = $(this).val();
+                
+                if (password.length === 0) {
+                    $('#passwordStrength').hide();
+                    $('#passwordRequirements').hide();
+                    return;
+                }
+                
+                $('#passwordStrength').show();
+                $('#passwordRequirements').show();
+                
+                const lengthMet = password.length >= passwordPolicy.minLength;
+                updateRequirement('#req-length', lengthMet);
+                
+                const specialChars = password.split('').filter(char => 
+                    passwordPolicy.allowedSpecialChars.includes(char)
+                ).length;
+                const specialMet = specialChars >= passwordPolicy.minSpecialChars;
+                updateRequirement('#req-special', specialMet);
+                
+                let strength = 0;
+                if (lengthMet) strength++;
+                if (specialMet) strength++;
+                
+                const $indicator = $('#passwordStrength');
+                $indicator.removeClass('password-strength-weak password-strength-medium password-strength-strong');
+                
+               if (strength === 0)
+                  $indicator.addClass('password-strength-weak');
+               else if (strength === 1)
+                  $indicator.addClass('password-strength-medium');
+               else
+                  $indicator.addClass('password-strength-strong');
+            });
+
+            function updateRequirement(selector, met) {
+                const $elem = $(selector);
+                const $icon = $elem.find('i');
+                
+                if (met) {
+                    $elem.addClass('met');
+                    $icon.removeClass('fa-circle-xmark text-danger')
+                         .addClass('fa-circle-check text-success');
+                } else {
+                    $elem.removeClass('met');
+                    $icon.removeClass('fa-circle-check text-success')
+                         .addClass('fa-circle-xmark text-danger');
+                }
+            }
+        });
+    </script>
+}

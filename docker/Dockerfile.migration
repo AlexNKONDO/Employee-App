@@ -1,0 +1,24 @@
+# ====================================
+# Image pour exécuter SEULEMENT les migrations
+# ====================================
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS migration
+
+WORKDIR /src
+
+# Copier le projet
+COPY ["EmployeeApp.Web/EmployeeApp.Web.csproj", "EmployeeApp.Web/"]
+RUN dotnet restore "EmployeeApp.Web/EmployeeApp.Web.csproj"
+
+# Copier tout le code source (nécessaire pour EF Core)
+COPY . .
+WORKDIR "/src/EmployeeApp.Web"
+
+# Installer dotnet-ef
+RUN dotnet tool install --global dotnet-ef --version 8.0.11
+ENV PATH="${PATH}:/root/.dotnet/tools"
+
+# Script d'entrée pour les migrations
+COPY docker/scripts/run-migrations.sh /scripts/run-migrations.sh
+RUN chmod +x /scripts/run-migrations.sh
+
+ENTRYPOINT ["/scripts/run-migrations.sh"]

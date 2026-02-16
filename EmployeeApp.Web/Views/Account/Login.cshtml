@@ -1,0 +1,77 @@
+﻿@model LoginViewModel
+
+@{
+   ViewData["Title"] = "Connexion";
+}
+
+<div class="row justify-content-center">
+   <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+         <div class="card-header text-center">
+            <h4 class="mb-0">
+               <i class="fas fa-sign-in-alt me-2"></i>Connexion
+            </h4>
+         </div>
+         <div class="card-body p-4">
+            <form asp-action="Login" method="post">
+               @Html.AntiForgeryToken()
+
+               <!-- Résumé des erreurs -->
+               <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+               <!-- UsernameOrEmail -->
+               <div class="mb-3">
+                  <label asp-for="UsernameOrEmail" class="form-label">
+                     <i class="fas fa-user me-1"></i>@Html.DisplayNameFor(m => m.UsernameOrEmail)
+                  </label>
+                  <input asp-for="UsernameOrEmail" class="form-control"
+                         placeholder="john_doe ou john@example.com"
+                         autofocus />
+                  <span asp-validation-for="UsernameOrEmail" class="field-validation-error"></span>
+               </div>
+
+               <!-- Password -->
+               <div class="mb-3">
+                  <label asp-for="Password" class="form-label">
+                     <i class="fas fa-lock me-1"></i>@Html.DisplayNameFor(m => m.Password)
+                  </label>
+                  <input asp-for="Password" class="form-control" type="password" />
+                  <span asp-validation-for="Password" class="field-validation-error"></span>
+               </div>
+
+               <!-- Remember Me -->
+               <div class="mb-4 form-check">
+                  <input asp-for="RememberMe" class="form-check-input" type="checkbox" />
+                  <label asp-for="RememberMe" class="form-check-label">
+                     @Html.DisplayNameFor(m => m.RememberMe)
+                  </label>
+               </div>
+
+               <!-- Submit Button -->
+               <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                     <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                  </button>
+               </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Link to Register -->
+            <div class="text-center">
+               <p class="mb-0 text-muted-custom">
+                  Vous n'avez pas de compte ?
+                  <a asp-action="Register" class="text-decoration-none fw-bold">
+                     S'inscrire
+                  </a>
+               </p>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+@section Scripts {
+   <!-- Validation côté client déjà activée par _Layout.cshtml -->
+}

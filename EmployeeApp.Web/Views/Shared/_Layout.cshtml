@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>@ViewData["Title"] - EmployeeApp</title>
+   <!-- Bootstrap 5 CSS -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+   <!-- Font Awesome (icônes) -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+   <!-- Custom CSS -->
+   <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+   <header>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+         <div class="container">
+            <a class="navbar-brand" href="/">
+               <i class="fas fa-users me-2"></i>Employee App
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+               <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  @if (User.Identity?.IsAuthenticated == true)
+                  {
+                     <li class="nav-item">
+                        <a class="nav-link" asp-controller="Profile" asp-action="Index">
+                           <i class="fas fa-user me-1"></i>Mon Profil
+                        </a>
+                     </li>
+                     <li class="nav-item">
+                        <span class="nav-link text-white-50">
+                           Bonjour, @User.Identity.Name
+                        </span>
+                     </li>
+                     <li class="nav-item">
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                           @Html.AntiForgeryToken()
+                           <button type="submit" class="btn btn-outline-light btn-sm ms-2">
+                              <i class="fas fa-sign-out-alt me-1"></i>Déconnexion
+                           </button>
+                        </form>
+                     </li>
+                  }
+                  else
+                  {
+                     <li class="nav-item">
+                        <a class="nav-link" asp-controller="Account" asp-action="Login">
+                           <i class="fas fa-sign-in-alt me-1"></i>Connexion
+                        </a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" asp-controller="Account" asp-action="Register">
+                           <i class="fas fa-user-plus me-1"></i>Inscription
+                        </a>
+                     </li>
+                  }
+               </ul>
+            </div>
+         </div>
+      </nav>
+   </header>
+
+   <main class="container my-5">
+      @if (TempData["SuccessMessage"] != null)
+      {
+         <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+         </div>
+      }
+      @if (TempData["ErrorMessage"] != null)
+      {
+         <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+         </div>
+      }
+
+      @RenderBody()
+   </main>
+
+   <!-- Footer -->
+   <footer class="bg-light py-4 mt-auto">
+      <div class="container text-center text-muted">
+         <p class="mb-0">
+            &copy; 2025 EmployeeApp - Gestion des Employés
+         </p>
+      </div>
+   </footer>
+
+   <!-- Bootstrap 5 JS -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <!-- jQuery (pour validation) -->
+   <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+   <!-- jQuery Validation -->
+   <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+   <!-- Custom JavaScript -->
+   @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
